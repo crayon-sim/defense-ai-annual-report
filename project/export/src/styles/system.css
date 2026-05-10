@@ -1,0 +1,232 @@
+/* =========================================================
+   Defense AI Newsletter Annual Report — Design System
+   Modern tech magazine, dark phosphor theme
+   ========================================================= */
+
+:root {
+  /* Color */
+  --bg-0: #07090b;            /* deep void */
+  --bg-1: #0d1114;            /* page */
+  --bg-2: #12181c;            /* panel */
+  --bg-3: #1a2127;            /* raised */
+  --line: #232c33;            /* hairline */
+  --line-soft: #1a2127;
+  --ink-0: #f1f5f4;           /* primary */
+  --ink-1: #c4ccc9;           /* secondary */
+  --ink-2: #8a948f;           /* tertiary */
+  --ink-3: #5b6360;           /* meta */
+
+  --acc: #6ef58a;             /* phosphor */
+  --acc-soft: #2d8a4a;
+  --acc-glow: rgba(110,245,138,0.25);
+  --warn: #ff7a59;
+  --info: #6ec1ff;
+  --gold: #d9b76a;
+
+  /* Type */
+  --f-display: "Pretendard", "Noto Sans KR", -apple-system, "Helvetica Neue", sans-serif;
+  --f-body: "Pretendard", "Noto Sans KR", -apple-system, "Helvetica Neue", sans-serif;
+  --f-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --f-serif: "Noto Serif KR", "Times New Roman", serif;
+
+  /* Spacing */
+  --pad-page: clamp(32px, 5vw, 96px);
+  --gap-stack: 24px;
+
+  /* Radius (used sparingly — magazine = sharp) */
+  --r-s: 2px;
+  --r-m: 4px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg-1);
+  color: var(--ink-0);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "ss02", "tnum";
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Tokens / utilities ---------- */
+.mono { font-family: var(--f-mono); letter-spacing: 0.02em; }
+.tag {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.tag.acc { color: var(--acc); }
+.tag.gold { color: var(--gold); }
+.kbd {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  color: var(--ink-1);
+  border-radius: var(--r-s);
+  background: var(--bg-2);
+}
+
+.rule {
+  height: 1px;
+  background: var(--line);
+}
+.rule.acc { background: linear-gradient(90deg, var(--acc), transparent); }
+
+/* page chrome */
+.page {
+  width: 100%;
+  min-height: 100vh;
+  padding: calc(var(--pad-page) + 32px) var(--pad-page) var(--pad-page);
+  position: relative;
+  border-bottom: 1px solid var(--line-soft);
+}
+.page.dark { background: var(--bg-0); }
+
+.page-num {
+  position: absolute;
+  bottom: 28px; right: var(--pad-page);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.1em;
+}
+.page-running {
+  position: absolute;
+  top: 28px; left: var(--pad-page);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.page-running .acc { color: var(--acc); }
+.page-section-id {
+  position: absolute;
+  top: 28px; right: var(--pad-page);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.16em;
+}
+
+/* Headings */
+.h-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--acc);
+  margin: 0 0 18px;
+}
+.h-display {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(56px, 9vw, 168px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  margin: 0;
+  color: var(--ink-0);
+}
+.h-1 {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(36px, 4.5vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.h-2 {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.h-3 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--ink-0);
+}
+.lede {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-1);
+  max-width: 60ch;
+}
+.body { color: var(--ink-1); }
+.meta { color: var(--ink-2); font-size: 13px; }
+
+/* Phosphor crosshair / target / chip primitives */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-1);
+}
+.chip .dot {
+  width: 6px; height: 6px;
+  background: var(--acc); border-radius: 50%;
+  box-shadow: 0 0 8px var(--acc-glow);
+}
+.chip.solid {
+  background: var(--acc);
+  color: #08120c;
+  border-color: var(--acc);
+}
+
+.crosshair {
+  position: relative;
+}
+.crosshair::before, .crosshair::after,
+.crosshair > .ch-tr, .crosshair > .ch-bl, .crosshair > .ch-br {
+  content: "";
+  position: absolute;
+  width: 12px; height: 12px;
+  border-color: var(--acc);
+  border-style: solid;
+  border-width: 0;
+}
+.crosshair::before { top: -1px; left: -1px;     border-top-width: 1px; border-left-width: 1px; }
+.crosshair::after  { top: -1px; right: -1px;    border-top-width: 1px; border-right-width: 1px; }
+.crosshair > .ch-bl { bottom: -1px; left: -1px;  border-bottom-width: 1px; border-left-width: 1px; }
+.crosshair > .ch-br { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
+
+/* Keyword pill (topic) */
+.kw {
+  display: inline-block;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-1);
+  text-transform: uppercase;
+}
+.kw.acc { border-color: var(--acc-soft); color: var(--acc); }
+
+/* Print */
+@media print {
+  body { background: white; color: black; }
+  .page { page-break-after: always; min-height: auto; }
+}

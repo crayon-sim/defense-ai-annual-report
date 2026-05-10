@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Defense AI Newsletter Annual Report 2025–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="styles/system.css" />
+<link rel="stylesheet" href="styles/components.css" />
+<link rel="stylesheet" href="styles/extras.css" />
+</head>
+<body style="background-color: rgb(2, 12, 20)">
+
+<!-- ===================== NAV STRIP ===================== -->
+<nav class="nav-strip">
+  <div class="left">
+    <span class="acc">DEFENSE.AI</span>
+    <span>Annual Report 2025–2026</span>
+  </div>
+  <div class="right">
+    <a href="#cover" class="active">Cover</a>
+    <a href="#toc">Contents</a>
+    <a href="#editorial">Editorial</a>
+    <a href="#insights">Insights</a>
+    <a href="#snapshot">Data</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#topical-index">Index</a>
+    <span class="kbd">v1.0</span>
+  </div>
+</nav>
+
+<!-- ===================== COVER ===================== -->
+<section id="cover" class="cover" data-screen-label="01 Cover">
+  <!-- abstract data viz: weekly issue heatmap drawn as SVG -->
+  <svg class="cover-viz" viewBox="0 0 540 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="rg" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#6ef58a" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#6ef58a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="lg" x1="0" x2="1">
+        <stop offset="0" stop-color="#6ef58a" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="#6ef58a" stop-opacity="0.7"/>
+        <stop offset="1" stop-color="#6ef58a" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <!-- concentric rings -->
+    <g fill="none" stroke="#6ef58a" stroke-opacity="0.25">
+      <circle cx="270" cy="225" r="60"/>
+      <circle cx="270" cy="225" r="120"/>
+      <circle cx="270" cy="225" r="180" stroke-dasharray="2 6"/>
+      <circle cx="270" cy="225" r="220" stroke-dasharray="1 9"/>
+    </g>
+    <circle cx="270" cy="225" r="40" fill="url(#rg)"/>
+    <!-- 52 radial issue dots -->
+    <g>
+      <!-- generated programmatically below in script -->
+    </g>
+    <g id="radial-dots"></g>
+    <!-- crosshair -->
+    <line x1="0" y1="225" x2="540" y2="225" stroke="url(#lg)" stroke-width="0.5"/>
+    <line x1="270" y1="0" x2="270" y2="450" stroke="url(#lg)" stroke-width="0.5"/>
+    <!-- coordinate ticks -->
+    <g font-family="JetBrains Mono" font-size="9" fill="#6ef58a" fill-opacity="0.8">
+      <text x="280" y="14">N · 38°</text>
+      <text x="280" y="445">S · 38°</text>
+      <text x="6" y="220">W</text>
+      <text x="510" y="220">E</text>
+    </g>
+  </svg>
+
+  <header class="cover-top">
+    <div class="cover-emblem">
+      <div class="emblem-mark"></div>
+      <div class="label">
+        <div>국방 <span class="acc">AX</span> 네트워크</div>
+        <div>Defense AX Network</div>
+      </div>
+    </div>
+    <div class="cover-meta">
+      <div>VOL. 01 · 2025–2026</div>
+      <div>52 ISSUES · 520+ STORIES</div>
+      <div>CURATED BY SEUNGBAE SIM</div>
+    </div>
+  </header>
+
+  <div class="cover-mid">
+    <div class="cover-title-block">
+      <div class="h-eyebrow">// ANNUAL REPORT — VOLUME 01</div>
+      <div class="title-row">
+        <h1 class="h-display">DEFENSE</h1>
+        <h1 class="h-display outline">AI.</h1>
+      </div>
+      <div class="title-row" style="margin-top:-32px">
+        <h1 class="h-display">NEWSLETTER</h1>
+      </div>
+      <p class="cover-subtitle">
+        지난 1년간 매주 큐레이션한 국방 인공지능과 정보기술의 흐름을 한 권으로.<br/>
+        획득 개혁부터 자율전쟁까지, 52주의 시그널을 주제별·시간순으로 재편한 연간 리포트.
+      </p>
+    </div>
+    <div class="cover-yearstack">
+      <div class="dash">— FROM —</div>
+      <div class="year">2025</div>
+      <div class="dash">— TO —</div>
+      <div class="year">2026</div>
+    </div>
+  </div>
+
+  <footer class="cover-bottom">
+    <div class="stat">
+      <div class="num">52<span class="unit">ISSUES</span></div>
+      <div class="lab">주간 발행 호수</div>
+    </div>
+    <div class="stat">
+      <div class="num">520<span class="unit">+ STORIES</span></div>
+      <div class="lab">선별 요약 기사</div>
+    </div>
+    <div class="stat">
+      <div class="num">7<span class="unit">CLUSTERS</span></div>
+      <div class="lab">주제 클러스터</div>
+    </div>
+    <div class="stat">
+      <div class="num">12<span class="unit">MONTHS</span></div>
+      <div class="lab">2025.05 → 2026.05</div>
+    </div>
+  </footer>
+</section>
+
+<!-- ===================== TOC ===================== -->
+<section id="toc" class="page" data-screen-label="02 Contents">
+  <div class="page-running"><span class="acc">// 00</span> &nbsp; CONTENTS</div>
+  <div class="page-section-id">DEF-AI / VOL.01</div>
+
+  <header style="display:flex; justify-content:space-between; align-items:end; margin-bottom: 56px; gap: 32px; flex-wrap: wrap;">
+    <div>
+      <div class="h-eyebrow">// 목차 · TABLE OF CONTENTS</div>
+      <h2 class="h-1">52주의 시그널을<br/>7개의 흐름으로 읽다</h2>
+    </div>
+    <p class="lede" style="max-width: 38ch;">
+      본 리포트는 매주 발행된 국방 AI(AI+IT) 뉴스레터 1~52호의 내용을
+      <span style="color:var(--acc)">7개 주제 클러스터</span>로 재편하고,
+      각 클러스터 내부는 다시 <span style="color:var(--acc)">시간순</span>으로 정렬하여 제공합니다.
+    </p>
+  </header>
+
+  <div class="toc-grid">
+    <!-- LEFT: Theme clusters -->
+    <div>
+      <div class="toc-section">
+        <h3>PART I · 주제 클러스터</h3>
+
+        <div class="toc-cluster crosshair">
+          <span class="ch-bl"></span><span class="ch-br"></span>
+          <div class="num">01</div>
+          <div>
+            <h4 class="ti">획득 개혁 &amp; 거버넌스</h4>
+            <p class="desc">SWFT·MOSA·CMMC 등 미 국방부의 소프트웨어/획득 체계 전환과, AI·자동화 시대의 정책·예산·감사 프레임워크.</p>
+            <div class="kws">
+              <span class="kw acc">SWFT</span>
+              <span class="kw">MOSA</span>
+              <span class="kw">CMMC</span>
+              <span class="kw">XaaS</span>
+              <span class="kw">Acquisition</span>
+            </div>
+          </div>
+          <div class="pgs">P.024 → 086<br/>14 ISSUES</div>
+        </div>
+
+        <div class="toc-cluster crosshair">
+          <span class="ch-bl"></span><span class="ch-br"></span>
+          <div class="num">02</div>
+          <div>
+            <h4 class="ti">생성형·Agentic AI 도입</h4>
+            <p class="desc">Army Enterprise LLM, DON GPT, CDAO Wingman, Mythos까지 — 군 조직 내 LLM·에이전트 플랫폼의 운영 사례와 거버넌스.</p>
+            <div class="kws">
+              <span class="kw acc">LLM</span>
+              <span class="kw">Agentic AI</span>
+              <span class="kw">Ask Sage</span>
+              <span class="kw">Wingman</span>
+              <span class="kw">RAG</span>
+            </div>
+          </div>
+          <div class="pgs">P.088 → 162<br/>16 ISSUES</div>
+        </div>
+
+        <div class="toc-cluster crosshair">
+          <span class="ch-bl"></span><span class="ch-br"></span>
+          <div class="num">03</div>
+          <div>
+            <h4 class="ti">자율 무기 &amp; 무인체계</h4>
+            <p class="desc">CCA, F-47, cUAS, 자율 함정·드론 — 유·무인 협동 전투의 작전 개념과 R&amp;D 흐름.</p>
+            <div class="kws">
+              <span class="kw acc">CCA</span>
+              <span class="kw">F-47</span>
+              <span class="kw">cUAS</span>
+              <span class="kw">Autonomy</span>
+              <span class="kw">DARPA</span>
+            </div>
+          </div>
+          <div class="pgs">P.164 → 232<br/>12 ISSUES</div>
+        </div>
+
+        <div class="toc-cluster crosshair">
+          <span class="ch-bl"></span><span class="ch-br"></span>
+          <div class="num">04</div>
+          <div>
+            <h4 class="ti">사이버 &amp; AI 보안</h4>
+            <p class="desc">Agentic AI가 만드는 새로운 위협 표면과, AI TTX·Mythos 등 방어 측의 대응 — CMMC와 NIST CAISI까지.</p>
+            <div class="kws">
+              <span class="kw acc">CMMC</span>
+              <span class="kw">CAISI</span>
+              <span class="kw">Cyber</span>
+              <span class="kw">Zero Trust</span>
+            </div>
+          </div>
+          <div class="pgs">P.234 → 282<br/>10 ISSUES</div>
+        </div>
+
+        <div class="toc-cluster crosshair">
+          <span class="ch-bl"></span><span class="ch-br"></span>
+          <div class="num">05</div>
+          <div>
+            <h4 class="ti">우주·정보·전자기 영역</h4>
+            <p class="desc">Space Force Objective Force 2040, NRO의 AI 설명가능성, NATO GEOINT 표준 등 새로운 우위 지표.</p>
+            <div class="kws">
+              <span class="kw acc">Space Force</span>
+              <span class="kw">NRO</span>
+              <span class="kw">GEOINT</span>
+              <span class="kw">XAI</span>
+            </div>
+          </div>
+          <div class="pgs">P.284 → 318<br/>7 ISSUES</div>
+        </div>
+
+        <div class="toc-cluster crosshair">
+          <span class="ch-bl"></span><span class="ch-br"></span>
+          <div class="num">06</div>
+          <div>
+            <h4 class="ti">동맹·경쟁국 동향</h4>
+            <p class="desc">중국의 데이터 전쟁, NATO 상호운용성, 유럽 드론 마켓플레이스, 우크라이나 Brave1까지 — 국제 신호 정리.</p>
+            <div class="kws">
+              <span class="kw acc">China</span>
+              <span class="kw">NATO</span>
+              <span class="kw">Ukraine</span>
+              <span class="kw">EU</span>
+            </div>
+          </div>
+          <div class="pgs">P.320 → 358<br/>9 ISSUES</div>
+        </div>
+
+        <div class="toc-cluster crosshair">
+          <span class="ch-bl"></span><span class="ch-br"></span>
+          <div class="num">07</div>
+          <div>
+            <h4 class="ti">인력·문화·디지털 부채</h4>
+            <p class="desc">USAF AI Hiring Blitz, Digital Readiness Debt 등 — 사람·예산·레거시가 기술 흐름과 만나는 지점.</p>
+            <div class="kws">
+              <span class="kw acc">Talent</span>
+              <span class="kw">Workforce</span>
+              <span class="kw">Tech Debt</span>
+            </div>
+          </div>
+          <div class="pgs">P.360 → 392<br/>6 ISSUES</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Front + back matter, chronology -->
+    <div>
+      <div class="toc-section">
+        <h3>FRONT MATTER</h3>
+        <div class="toc-row"><span class="pg">P.004</span><span class="ti">발간사 — 1년의 기록</span><span class="meta">국방 AX 네트워크</span></div>
+        <div class="toc-row"><span class="pg">P.008</span><span class="ti">읽는 법 — 본 리포트의 구조</span><span class="meta">Editorial</span></div>
+        <div class="toc-row"><span class="pg">P.012</span><span class="ti">연간 인사이트 — 8가지 흐름</span><span class="meta">Annual Insight</span></div>
+        <div class="toc-row"><span class="pg">P.018</span><span class="ti">데이터 스냅샷 — 키워드 클라우드 &amp; 통계</span><span class="meta">Infographic</span></div>
+      </div>
+
+      <div class="toc-section">
+        <h3>PART II · 호별 연표 (Chronology)</h3>
+        <p style="font-size: 13px; color: var(--ink-2); margin: 0 0 16px;">
+          1호(2025-05-11)부터 52호(2026-05-09)까지 — 막대 1칸은 1주.
+        </p>
+        <div class="chrono" id="chrono"></div>
+        <div style="display:flex; gap:14px; margin-top:14px; font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.06em;">
+          <span><span style="display:inline-block; width:10px; height:10px; background: var(--acc-soft); border:1px solid var(--acc); vertical-align:middle; margin-right:6px;"></span>주요 이슈 발행</span>
+          <span><span style="display:inline-block; width:10px; height:10px; background: var(--bg-3); border:1px solid var(--line); vertical-align:middle; margin-right:6px;"></span>일반 발행</span>
+        </div>
+      </div>
+
+      <div class="toc-section">
+        <h3>BACK MATTER</h3>
+        <div class="toc-row"><span class="pg">P.394</span><span class="ti">용어집 — Glossary</span><span class="meta">120+ TERMS</span></div>
+        <div class="toc-row"><span class="pg">P.408</span><span class="ti">주제별 색인 — Index</span><span class="meta">A → Z</span></div>
+        <div class="toc-row"><span class="pg">P.420</span><span class="ti">출처 매핑 — Source Map</span><span class="meta">Defense One · MeriTalk 외</span></div>
+        <div class="toc-row"><span class="pg">P.426</span><span class="ti">콜로폰 &amp; 크레딧</span><span class="meta">Colophon</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">002 / 432</div>
+</section>
+
+<!-- ===================== SECTION OPENER (Sample) ===================== -->
+<section class="section-opener" data-screen-label="03 Section Opener">
+  <div class="top">
+    <div class="page-running"><span class="acc">// PART I</span> &nbsp; 획득 개혁 &amp; 거버넌스</div>
+  </div>
+  <div class="mid" style="display:flex; flex-direction:column; justify-content:center;">
+    <div class="num">01</div>
+    <div style="margin-top: 24px; max-width: 800px;">
+      <div class="h-eyebrow">// CLUSTER 01 · ACQUISITION REFORM &amp; GOVERNANCE</div>
+      <h2 class="ti">획득 개혁 &amp;<br/>거버넌스의 1년</h2>
+      <p class="desc">
+        SWFT 출범, XaaS 파일럿, CMMC 단계적 시행, 그리고 ‘포트폴리오 획득 책임자’ 신설 초안까지 —
+        미 국방부가 12개월 동안 어떻게 자기 자신을 다시 설계하고 있는지의 기록.
+      </p>
+    </div>
+  </div>
+  <div class="bot" style="display: flex; justify-content: space-between; align-items: end; margin-top: 32px;">
+    <div class="chip"><div class="dot"></div>14 ISSUES · 38 STORIES</div>
+    <div style="font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.16em;">P.024 → P.086</div>
+  </div>
+</section>
+
+<!-- ===================== RENDERED CONTENT (data-driven) ===================== -->
+<div id="rendered"><div class="loading">Loading data — 52 issues, 500+ stories…</div></div>
+
+<!-- Download / Print bar -->
+<div class="download-bar no-print">
+  <button onclick="window.print()" title="브라우저 인쇄 → PDF로 저장">⇣ Save as PDF</button>
+  <button class="solid" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+</div>
+
+<script>
+// Render 52 radial dots on the cover viz
+(() => {
+  const g = document.getElementById('radial-dots');
+  if (!g) return;
+  const cx = 270, cy = 225;
+  const accent = [3, 7, 12, 18, 21, 26, 33, 39, 45, 51]; // some highlighted weeks
+  for (let i = 0; i < 52; i++) {
+    const a = (i / 52) * Math.PI * 2 - Math.PI / 2;
+    const r = 150 + ((i * 7) % 5) * 8;
+    const x = cx + Math.cos(a) * r;
+    const y = cy + Math.sin(a) * r;
+    const isAcc = accent.includes(i);
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x);
+    c.setAttribute('cy', y);
+    c.setAttribute('r', isAcc ? 3.2 : 1.6);
+    c.setAttribute('fill', '#6ef58a');
+    c.setAttribute('fill-opacity', isAcc ? 1 : 0.55);
+    if (isAcc) c.setAttribute('filter', 'drop-shadow(0 0 4px #6ef58a)');
+    g.appendChild(c);
+    // connector line from center for highlighted ones
+    if (isAcc) {
+      const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      l.setAttribute('x1', cx); l.setAttribute('y1', cy);
+      l.setAttribute('x2', x); l.setAttribute('y2', y);
+      l.setAttribute('stroke', '#6ef58a');
+      l.setAttribute('stroke-opacity', '0.18');
+      l.setAttribute('stroke-width', '0.5');
+      g.appendChild(l);
+    }
+  }
+})();
+
+// Chronology grid 52 weeks
+(() => {
+  const c = document.getElementById('chrono');
+  if (!c) return;
+  const accent = new Set([3, 7, 12, 18, 21, 25, 26, 33, 39, 41, 45, 49, 51]);
+  for (let i = 0; i < 52; i++) {
+    const d = document.createElement('div');
+    d.className = 'week' + (accent.has(i) ? ' acc' : (i % 7 === 0 ? '' : ' dim'));
+    d.title = 'Issue ' + (i + 1);
+    c.appendChild(d);
+  }
+})();
+
+// Active nav highlight on scroll
+(() => {
+  const links = document.querySelectorAll('.nav-strip a[href^="#"]');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const onScroll = () => {
+    const y = window.scrollY + 120;
+    let active = sections[0]?.id;
+    for (const s of sections) if (s.offsetTop <= y) active = s.id;
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + active));
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+<script src="js/taxonomy.js"></script>
+<script src="js/renderer.js"></script>
+
+</body>
+</html>
