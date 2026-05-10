@@ -292,7 +292,7 @@
     const arts = byCluster[cluster.id].slice().sort((a, b) => a._issueNum - b._issueNum);
     const issueNums = [...new Set(arts.map(a => a._issueNum))];
     html += `
-    <section class="section-opener" data-screen-label="${String(ci+6).padStart(2,'0')} Cluster ${cluster.num} Opener">
+    <section class="section-opener" id="cluster-${cluster.id}" data-screen-label="${String(ci+6).padStart(2,'0')} Cluster ${cluster.num} Opener">
       <div class="top">
         <div class="page-running"><span class="acc">// PART I · CLUSTER ${cluster.num}</span></div>
       </div>
@@ -380,7 +380,7 @@
 
   // ---- PART II · Chronological issue index ----
   html += `
-  <section class="section-opener" data-screen-label="14 Part II Opener">
+  <section class="section-opener" id="chronology" data-screen-label="14 Part II Opener">
     <div class="top">
       <div class="page-running"><span class="acc">// PART II</span> &nbsp; CHRONOLOGY</div>
     </div>
@@ -511,7 +511,7 @@
 
   // Colophon
   html += `
-  <section class="page" data-screen-label="19 Colophon">
+  <section class="page" id="colophon" data-screen-label="19 Colophon">
     <div class="page-running"><span class="acc">// COLOPHON</span></div>
     <div style="max-width: 720px; margin: 64px auto;">
       <div class="h-eyebrow">// 콜로폰 · COLOPHON</div>
