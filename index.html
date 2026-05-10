@@ -1048,6 +1048,150 @@ a { color: inherit; text-decoration: none; }
   text-transform: uppercase;
 }
 
+/* ---- Left Sidebar ---- */
+:root { --sidebar-w: 228px; }
+
+body { padding-left: var(--sidebar-w); }
+
+.sidebar {
+  position: fixed;
+  left: 0; top: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: var(--bg-0);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  z-index: 60;
+  overflow: hidden;
+}
+
+.sidebar-brand {
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.7;
+  flex-shrink: 0;
+}
+.sidebar-brand .acc { color: var(--acc); display: block; font-size: 11px; font-weight: 500; }
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.sn-group-label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 14px 14px 5px;
+  margin-top: 4px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.sn-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 14px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  line-height: 1.4;
+}
+.sn-item:hover {
+  color: var(--ink-0);
+  background: var(--bg-2);
+  border-left-color: var(--line);
+}
+.sn-item.active {
+  color: var(--acc);
+  border-left-color: var(--acc);
+  background: rgba(110, 245, 138, 0.06);
+}
+.sn-num {
+  color: var(--ink-3);
+  font-size: 9px;
+  min-width: 30px;
+  flex-shrink: 0;
+  letter-spacing: 0.08em;
+}
+.sn-item.active .sn-num { color: var(--acc); opacity: 0.65; }
+.sn-label { line-height: 1.35; }
+
+.sidebar-footer {
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.sidebar-footer button {
+  width: 100%;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  color: var(--ink-1);
+  padding: 9px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sidebar-footer button:hover {
+  background: var(--acc);
+  color: #08120c;
+  border-color: var(--acc);
+}
+
+/* Mobile toggle button */
+.sidebar-mobile-toggle {
+  display: none;
+  position: fixed;
+  top: 12px; left: 12px;
+  z-index: 70;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  color: var(--ink-1);
+  width: 38px; height: 38px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  body { padding-left: 0; }
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 4px 0 32px rgba(0, 0, 0, 0.6);
+  }
+  .sidebar-mobile-toggle { display: flex; }
+}
+
+@media print {
+  .sidebar, .sidebar-mobile-toggle { display: none !important; }
+  body { padding-left: 0 !important; }
+}
+
 </style>
 </head>
 <body style="background-color: rgb(2, 12, 20)">
@@ -1366,11 +1510,47 @@ a { color: inherit; text-decoration: none; }
 <!-- ===================== RENDERED CONTENT (data-driven) ===================== -->
 <div id="rendered"><div class="loading">Loading data — 52 issues, 500+ stories…</div></div>
 
-<!-- Download / Print bar -->
-<div class="download-bar no-print">
-  <button onclick="window.print()" title="브라우저 인쇄 → PDF로 저장">⇣ Save as PDF</button>
-  <button class="solid" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
-</div>
+<!-- ===================== SIDEBAR ===================== -->
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-brand">
+    <span class="acc">DEFENSE.AI</span>
+    <span>Annual Report 2025–2026</span>
+  </div>
+
+  <nav class="sidebar-nav" id="sidebar-nav">
+    <a href="#cover" class="sn-item"><span class="sn-num">00</span><span class="sn-label">Cover</span></a>
+    <a href="#toc"   class="sn-item"><span class="sn-num">00</span><span class="sn-label">목차 · Contents</span></a>
+
+    <div class="sn-group-label">Front Matter</div>
+    <a href="#editorial" class="sn-item"><span class="sn-num">00.01</span><span class="sn-label">발간사</span></a>
+    <a href="#insights"  class="sn-item"><span class="sn-num">00.02</span><span class="sn-label">연간 인사이트</span></a>
+    <a href="#snapshot"  class="sn-item"><span class="sn-num">00.03</span><span class="sn-label">데이터 스냅샷</span></a>
+
+    <div class="sn-group-label">Part I · 주제 클러스터</div>
+    <a href="#cluster-acquisition" class="sn-item"><span class="sn-num">01</span><span class="sn-label">획득 개혁 &amp; 거버넌스</span></a>
+    <a href="#cluster-genai"       class="sn-item"><span class="sn-num">02</span><span class="sn-label">생성형 · Agentic AI</span></a>
+    <a href="#cluster-autonomy"    class="sn-item"><span class="sn-num">03</span><span class="sn-label">자율 무기 &amp; 무인체계</span></a>
+    <a href="#cluster-cyber"       class="sn-item"><span class="sn-num">04</span><span class="sn-label">사이버 &amp; AI 보안</span></a>
+    <a href="#cluster-space"       class="sn-item"><span class="sn-num">05</span><span class="sn-label">우주 · 정보 · 전자기</span></a>
+    <a href="#cluster-allies"      class="sn-item"><span class="sn-num">06</span><span class="sn-label">동맹 · 경쟁국 동향</span></a>
+    <a href="#cluster-people"      class="sn-item"><span class="sn-num">07</span><span class="sn-label">인력 · 문화 · 부채</span></a>
+
+    <div class="sn-group-label">Part II</div>
+    <a href="#chronology" class="sn-item"><span class="sn-num">II</span><span class="sn-label">호별 연표 (52주)</span></a>
+
+    <div class="sn-group-label">Back Matter</div>
+    <a href="#glossary"      class="sn-item"><span class="sn-num">A</span><span class="sn-label">용어집 · Glossary</span></a>
+    <a href="#topical-index" class="sn-item"><span class="sn-num">B</span><span class="sn-label">주제별 색인 · Index</span></a>
+    <a href="#colophon"      class="sn-item"><span class="sn-num">C</span><span class="sn-label">콜로폰 · Colophon</span></a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+  </div>
+</aside>
+
+<!-- Mobile sidebar toggle -->
+<button class="sidebar-mobile-toggle" id="sidebar-mobile-toggle" title="Navigation">≡</button>
 
 <script>
 // Render 52 radial dots on the cover viz
@@ -1436,6 +1616,56 @@ a { color: inherit; text-decoration: none; }
 
 
 
+<script>
+// Sidebar scroll-spy + mobile toggle
+(() => {
+  const sidebar = document.getElementById('sidebar');
+  const nav     = document.getElementById('sidebar-nav');
+  const toggle  = document.getElementById('sidebar-mobile-toggle');
+
+  // Mobile toggle
+  if (toggle && sidebar) {
+    toggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+    sidebar.querySelectorAll('.sn-item').forEach(a =>
+      a.addEventListener('click', () => sidebar.classList.remove('open'))
+    );
+  }
+
+  // Scroll spy — runs after dynamic content is loaded
+  const runSpy = () => {
+    const links = [...document.querySelectorAll('.sn-item[href^="#"]')];
+    const ids   = links.map(a => a.getAttribute('href').slice(1));
+
+    const update = () => {
+      const y = window.scrollY + 140;
+      let active = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) active = id;
+      }
+      links.forEach(a => {
+        const id = a.getAttribute('href').slice(1);
+        a.classList.toggle('active', id === active);
+      });
+      // Keep active item visible in sidebar
+      const activeEl = nav && nav.querySelector('.sn-item.active');
+      if (activeEl && nav) {
+        const nr = nav.getBoundingClientRect();
+        const ir = activeEl.getBoundingClientRect();
+        if (ir.bottom > nr.bottom || ir.top < nr.top)
+          activeEl.scrollIntoView({ block: 'nearest' });
+      }
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  };
+
+  // Run spy immediately for static sections; re-run after renderer finishes
+  runSpy();
+  document.addEventListener('darRendered', runSpy);
+})();
+</script>
 
 
 <script>
@@ -1909,7 +2139,7 @@ window.__DAR_fmtDate = fmtDate;
     const arts = byCluster[cluster.id].slice().sort((a, b) => a._issueNum - b._issueNum);
     const issueNums = [...new Set(arts.map(a => a._issueNum))];
     html += `
-    <section class="section-opener" data-screen-label="${String(ci+6).padStart(2,'0')} Cluster ${cluster.num} Opener">
+    <section class="section-opener" id="cluster-${cluster.id}" data-screen-label="${String(ci+6).padStart(2,'0')} Cluster ${cluster.num} Opener">
       <div class="top">
         <div class="page-running"><span class="acc">// PART I · CLUSTER ${cluster.num}</span></div>
       </div>
@@ -1997,7 +2227,7 @@ window.__DAR_fmtDate = fmtDate;
 
   // ---- PART II · Chronological issue index ----
   html += `
-  <section class="section-opener" data-screen-label="14 Part II Opener">
+  <section class="section-opener" id="chronology" data-screen-label="14 Part II Opener">
     <div class="top">
       <div class="page-running"><span class="acc">// PART II</span> &nbsp; CHRONOLOGY</div>
     </div>
@@ -2128,7 +2358,7 @@ window.__DAR_fmtDate = fmtDate;
 
   // Colophon
   html += `
-  <section class="page" data-screen-label="19 Colophon">
+  <section class="page" id="colophon" data-screen-label="19 Colophon">
     <div class="page-running"><span class="acc">// COLOPHON</span></div>
     <div style="max-width: 720px; margin: 64px auto;">
       <div class="h-eyebrow">// 콜로폰 · COLOPHON</div>
